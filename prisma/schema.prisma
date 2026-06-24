@@ -1,0 +1,87 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum ProjectType {
+  BRAND_PROMOTION
+  BRAND_FILM
+  COMMERCIAL_AD
+  CREATIVE_DIRECTION
+  EVENT_COVERAGE
+  PRODUCT_FILM
+}
+
+enum BudgetRange {
+  UNDER_2500
+  RANGE_2500_5000
+  RANGE_5000_10000
+  RANGE_10000_25000
+  OVER_25000
+}
+
+model ContactSubmission {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  company   String?
+  message   String
+  createdAt DateTime @default(now())
+}
+
+model BookingRequest {
+  id           String      @id @default(cuid())
+  name         String
+  email        String
+  phone        String
+  company      String?
+  projectType  ProjectType
+  budget       BudgetRange
+  preferredDate DateTime
+  projectBrief String
+  createdAt    DateTime    @default(now())
+}
+
+model PortfolioItem {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  category    String
+  client      String
+  description String
+  imageUrl    String
+  videoUrl    String?
+  featured    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Testimonial {
+  id        String   @id @default(cuid())
+  name      String
+  role      String
+  company   String
+  quote     String
+  published Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Service {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  summary     String
+  description String
+  priceLabel  String
+  sortOrder   Int      @default(0)
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
